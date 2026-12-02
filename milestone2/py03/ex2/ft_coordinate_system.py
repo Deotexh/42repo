@@ -8,7 +8,6 @@ def get_player_pos() -> tuple[float, float, float]:
         try:
             if (vector.count(",") != 2):
                 raise SyntaxError("Invalid syntax")
-
             i: int = 0
             split: list[str] = vector.split(",")
             while (i < 3):
