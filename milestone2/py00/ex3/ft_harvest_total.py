@@ -3,4 +3,5 @@ def ft_harvest_total():
     total: int = 0
     while (i <= 3):
         total += int(input(f"Day {i} harvest: "))
-        print(f"Total harvest: {total}")
+        i += 1
+    print(f"Total harvest: {total}")
