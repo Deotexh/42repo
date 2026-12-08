@@ -55,7 +55,15 @@ if __name__ == "__main__":
     plant = Plant("Rose, not pink", 120, 21, 1.2)
     plant.show()
 
+    print("\nHeight updated: 52cm")
+    plant.set_height(52)
+    print("Age updated: 23cm\n")
+    plant.set_age(23)
+    plant.show()
+
+    print("")
     plant.set_height(-12)
     plant.set_age(-42)
+    print("")
 
     plant.show()

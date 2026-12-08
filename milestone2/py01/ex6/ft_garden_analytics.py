@@ -20,8 +20,15 @@ class Plant:
             print(f"Stats: {self._grow_call_count} grow, {
                   self._age_call_count} age, {self._show_call_count} show")
 
+    name: str
+    plant_stats: PlantStats
+    _height: float
+    _growth_factor: float
+    _days_old: int
+
     def __init__(self, name: str, height: float, days_old: int,
                  growth_factor: float):
+        self.plant_stats = self.PlantStats()
         if (days_old < 0 or height < 0):
             print("Might aswell create hollow purple no?")
             print("Yeah, get your defaults")
@@ -34,13 +41,6 @@ class Plant:
             self._height = height
             self._days_old = days_old
             self._growth_factor = round(growth_factor, 1)
-        self.plant_stats = self.PlantStats()
-
-    name: str
-    plant_stats: PlantStats
-    _height: float
-    _growth_factor: float
-    _days_old: int
 
     @staticmethod
     def is_older_than_year(days: int) -> bool:
@@ -86,14 +86,14 @@ class Plant:
 
 
 class Flower(Plant):
+    color: str
+    is_blooming: bool
+
     def __init__(self, name: str, height: float, days_old: int,
                  growth_factor: float, color: str, is_blooming: bool = False):
         super().__init__(name, height, days_old, growth_factor)
         self.color = color
         self.is_blooming = is_blooming
-
-    color: str
-    __is_blooming: bool
 
     def bloom(self) -> None:
         self.is_blooming = True
@@ -160,14 +160,22 @@ class Vegetable(Plant):
 
     harvest_season: str
     nutrional_value: int
+    _called_age: bool = False
+    _called_grow: bool = False
 
     def grow(self) -> None:
         super().grow()
-        self.nutrional_value += 1
+        self._called_grow = True
+        if (self._called_age):
+            self.nutritional_value += 1
+            self._called_age = False
 
     def age(self) -> None:
         super().age()
-        self.nutrional_value += 1
+        self._called_age = True
+        if (self._called_grow):
+            self.nutritional_value += 1
+            self._called_grow = False
 
     def show(self) -> None:
         super().show()
@@ -185,7 +193,7 @@ if __name__ == "__main__":
     print(f"Is 30 days more than a year? -> {Plant.is_older_than_year(30)}")
     print(f"Is 400 days more than a year? -> {Plant.is_older_than_year(400)}")
 
-    print("=== Flower ===")
+    print("\n=== Flower ===")
     rose = Flower("Rose", 15, 10, 1.5, "red")
     rose.show()
     display_stats(rose)
@@ -195,7 +203,7 @@ if __name__ == "__main__":
     rose.show()
     display_stats(rose)
 
-    print("=== Tree ===")
+    print("\n=== Tree ===")
     oak = Tree("Oak", 200, 365, 1.1, 20)
     oak.show()
     display_stats(oak)
@@ -204,7 +212,7 @@ if __name__ == "__main__":
     oak.show()
     display_stats(oak)
 
-    print("=== Seed ===")
+    print("\n=== Seed ===")
     sunflower = Seed("Sunflower", 80, 45, 1.2, "yellow")
     sunflower.show()
     display_stats(sunflower)
@@ -215,6 +223,6 @@ if __name__ == "__main__":
     sunflower.show()
     display_stats(sunflower)
 
-    print("=== Anonymous ===")
+    print("\n=== Anonymous ===")
     anon = Plant.create_anonymous()
     display_stats(anon)

@@ -58,7 +58,7 @@ class Flower(Plant):
         self.is_blooming = is_blooming
 
     color: str
-    __is_blooming: bool
+    is_blooming: bool
 
     def bloom(self) -> None:
         self.is_blooming = True
@@ -99,14 +99,22 @@ class Vegetable(Plant):
 
     harvest_season: str
     nutritional_value: int
+    _called_age: bool = False
+    _called_grow: bool = False
 
     def grow(self) -> None:
         super().grow()
-        self.nutritional_value += 1
+        self._called_grow = True
+        if (self._called_age):
+            self.nutritional_value += 1
+            self._called_age = False
 
     def age(self) -> None:
         super().age()
-        self.nutritional_value += 1
+        self._called_age = True
+        if (self._called_grow):
+            self.nutritional_value += 1
+            self._called_grow = False
 
     def show(self) -> None:
         super().show()
@@ -123,20 +131,18 @@ if __name__ == "__main__":
     rose.bloom()
     rose.show()
 
-    print("=== Tree ===")
+    print("\n=== Tree ===")
     oak = Tree("Oak", 200, 365, 1.1, 20)
     oak.show()
     print("[Asking oak to produce shade]")
     oak.shade()
-    oak.show()
 
-    print("=== Vegetable ===")
+    print("\n=== Vegetable ===")
     tomato = Vegetable("Tomato", 5, 10, 1.1, "April", 0)
     tomato.show()
     i: int = 0
     print("[Making tomato age and grow for 20 days]")
-    for i in range(0, 10):
+    for i in range(0, 20):
         tomato.grow()
-    for i in range(0, 10):
         tomato.age()
     tomato.show()
