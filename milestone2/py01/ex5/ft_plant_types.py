@@ -113,6 +113,7 @@ class Vegetable(Plant):
         print(f" Harvest season: {self.harvest_season.capitalize()}")
         print(f" Nutritional_value: {self.nutritional_value}")
 
+
 if __name__ == "__main__":
 
     print("=== Flower ===")
@@ -134,8 +135,8 @@ if __name__ == "__main__":
     tomato.show()
     i: int = 0
     print("[Making tomato age and grow for 20 days]")
-    for i in range (0, 10):
+    for i in range(0, 10):
         tomato.grow()
-    for i in range (0, 10):
+    for i in range(0, 10):
         tomato.age()
     tomato.show()

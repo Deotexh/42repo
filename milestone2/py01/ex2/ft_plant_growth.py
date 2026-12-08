@@ -33,7 +33,8 @@ if __name__ == "__main__":
     plant.show()
     for i in range(1, 8):
         print(f"=== Day {i} ===")
-        total_growth += round(plant.height * plant.growth_factor - plant.height, 1)
+        total_growth += round(plant.height * plant.growth_factor
+                              - plant.height, 1)
         plant.age()
         plant.grow()
         plant.show()

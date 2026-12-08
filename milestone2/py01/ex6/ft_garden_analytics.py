@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-from typing import Self
 
 class Plant:
     class PlantStats:
@@ -20,6 +19,7 @@ class Plant:
         def display_stats(self) -> None:
             print(f"Stats: {self._grow_call_count} grow, {
                   self._age_call_count} age, {self._show_call_count} show")
+
     def __init__(self, name: str, height: float, days_old: int,
                  growth_factor: float):
         if (days_old < 0 or height < 0):
@@ -37,18 +37,20 @@ class Plant:
         self.plant_stats = self.PlantStats()
 
     name: str
+    plant_stats: PlantStats
     _height: float
     _growth_factor: float
     _days_old: int
-    _plant_stats: PlantStats
 
     @staticmethod
-    def is_older_than_a_year(days: int) -> bool:
+    def is_older_than_year(days: int) -> bool:
         return days > 365
 
     @classmethod
-    def create_anonymous(cls, name: str = "Unknown plant", height: float = 0.0, days_old: int = 0,
-                         growth_factor: float = 1) -> Self:
+    def create_anonymous(cls, name: str = "Unknown plant",
+                         height: float = 0.0,
+                         days_old: int = 0,
+                         growth_factor: float = 1) -> "Plant":
         return cls(name, height, days_old, growth_factor)
 
     def grow(self) -> None:
@@ -130,13 +132,13 @@ class Tree(Plant):
                   's'[:self._shade_call_count > 1]}")
 
     trunk_diameter: float
+    plant_stats: PlantStats
 
     def __init__(self, name: str, height: float, days_old: int,
                  growth_factor: float, trunk_diameter: float):
         super().__init__(name, height, days_old, growth_factor)
         self.trunk_diameter = round(trunk_diameter, 1)
         self.plant_stats = self.PlantStats()
-
 
     def shade(self) -> None:
         print(f"Tree {self.name} now produces a shade of {
@@ -146,7 +148,6 @@ class Tree(Plant):
     def show(self) -> None:
         super().show()
         print(f" Trunk diameter: {self.trunk_diameter}cm")
-
 
 
 class Vegetable(Plant):
@@ -181,8 +182,8 @@ def display_stats(plant: Plant) -> None:
 
 if __name__ == "__main__":
     print("=== Check year-old ===")
-    print(f"Is 30 days more than a year? -> {Plant.is_older_than_a_year(30)}")
-    print(f"Is 400 days more than a year? -> {Plant.is_older_than_a_year(400)}")
+    print(f"Is 30 days more than a year? -> {Plant.is_older_than_year(30)}")
+    print(f"Is 400 days more than a year? -> {Plant.is_older_than_year(400)}")
 
     print("=== Flower ===")
     rose = Flower("Rose", 15, 10, 1.5, "red")

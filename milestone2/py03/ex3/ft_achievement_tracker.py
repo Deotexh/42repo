@@ -5,8 +5,8 @@ def gen_player_achievements() -> set[str]:
     achievements: set[str] = {'Crafting Genius', 'Strategist', 'World Savior',
                               'Speed Runner', 'Survivor', 'Master Explorer',
                               'Treasure Hunter', 'Unstoppable', 'First Steps',
-                              'Collector Supreme', ' Untouchable', 'Sharp Mind',
-                              'Boss Slayer'}
+                              'Collector Supreme', ' Untouchable',
+                              'Sharp Mind', 'Boss Slayer'}
     count: int = random.randint(0, len(achievements) // 2)
     gen: set[str] = achievements.copy()
     while (count < len(achievements)):
@@ -19,8 +19,8 @@ if __name__ == "__main__":
     achievements: set[str] = {'Crafting Genius', 'Strategist', 'World Savior',
                               'Speed Runner', 'Survivor', 'Master Explorer',
                               'Treasure Hunter', 'Unstoppable', 'First Steps',
-                              'Collector Supreme', ' Untouchable', 'Sharp Mind',
-                              'Boss Slayer'}
+                              'Collector Supreme', ' Untouchable',
+                              'Sharp Mind', 'Boss Slayer'}
     print("=== Achievement Tracker System ===")
     print("")
     alice: set[str] = gen_player_achievements()

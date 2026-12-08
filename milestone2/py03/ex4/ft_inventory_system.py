@@ -36,24 +36,24 @@ if __name__ == "__main__":
         print(f"Total quantity of the {len(inventory.keys())} items: {total}")
 
         least_quant: str = ""
-        min_cmp_quant: int = 0
+        min_quant: int = 0
 
         most_quant: str = ""
-        max_cmp_quant: int = 0
+        max_quant: int = 0
         for key, value in inventory.items():
-            if (min_cmp_quant == 0):
-                min_cmp_quant = value
+            if (min_quant == 0):
+                min_quant = value
                 least_quant = key
-            elif (value < min_cmp_quant):
-                min_cmp_quant = value
+            elif (value < min_quant):
+                min_quant = value
                 least_quant = key
-            if (value > max_cmp_quant):
-                max_cmp_quant = value
+            if (value > max_quant):
+                max_quant = value
                 most_quant = key
             print(f"Item {key} represents {round(value / total * 100, 1)}%")
 
-        print(f"Item most abundant: {most_quant} with quantity {max_cmp_quant}")
-        print(f"Item least abundant: {least_quant} with quantity {min_cmp_quant}")
+        print(f"Item most abundant: {most_quant} with quantity {max_quant}")
+        print(f"Item least abundant: {least_quant} with quantity {min_quant}")
 
         inventory.update({"tears": 999999999})
         print(f"Updated inventory: {inventory}")
