@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 def garden_operations(operation_number: int) -> None:
     if (operation_number == 0):
         int("abc")
@@ -28,5 +30,11 @@ def test_error_types() -> None:
         else:
             print("Today, I called garden_operations", end='')
             print(f" with {i} as parameter. Everything was okay.")
+        print("")
+        i += 1
     print("Dance with the steel ball run")
     print("'cause the program is still spinning!")
+
+
+if __name__ == "__main__":
+    test_error_types()

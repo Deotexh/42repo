@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 class GardenError(Exception):
 
     def __init__(self, message: str = "Unknown garden error"):
@@ -20,28 +22,18 @@ class WaterError(GardenError):
 
 
 def water_plant(plant_name: str) -> None:
-    if (str != plant_name.capitalize()):
-        raise PlantError(f"Invalid plant name to water: '{str}'")
+    if (plant_name != plant_name.capitalize()):
+        raise PlantError(f"Invalid plant name to water: '{plant_name}'")
     print(f"Watering {plant_name.capitalize()}: [OK]!")
 
 
 def test_watering_system() -> None:
-    print("=== Testing valid REAL plants... ==")
     print("Opening watering system")
     try:
         water_plant("Tomato")
         water_plant("Potato")
-        water_plant("Welcometo42to")
-    except PlantError as e:
-        print(f"Caught a PlantError: {e}")
-        print(".. ending tests, I'm leaving.")
-    finally:
-        print("Closing watering system")
-
-    print("\n=== Testing invalid FAKE plants... ==")
-    try:
-        water_plant("Nachos")
         water_plant("gojo")
+        water_plant("Welcometo42to")
         water_plant("mybraincell")
     except PlantError as e:
         print(f"Caught a PlantError: {e}")
@@ -49,6 +41,10 @@ def test_watering_system() -> None:
     finally:
         print("Closing watering system")
 
+
+if __name__ == "__main__":
+    print("=== Testing watering plants... ==")
+    test_watering_system()
     print("\nBla, bla, bla, cleaned up everyting...")
     print("See, I'm doing fine no need to stress bro oOOOOOHH", end='')
-    print("WATCH OUT AN AIRSTRIKE")
+    print("WATCH OUT A💥N 💥💥💥AIRSTRIKE 💥")

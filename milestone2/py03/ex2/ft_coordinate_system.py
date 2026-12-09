@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import math
 
 
@@ -33,13 +35,12 @@ if __name__ == "__main__":
     vec1: tuple[float, float, float] = get_player_pos()
     print(f"Got a first tuple: {vec1}")
     print(f"It includes: X={vec1[0]}, Y={vec1[1]}, Z={vec1[2]}")
-    print(f"Distance to center: {round(math.sqrt(
-        vec1[0]**2 + vec1[1]**2 + vec1[2]**2), 4)}")
+    print(f"Distance to center: {math.sqrt(
+        vec1[0]**2 + vec1[1]**2 + vec1[2]**2):.4f}")
 
     print("\nGet a first set of coordinates")
     vec2: tuple[float, float, float] = get_player_pos()
-    print(f"Distance between the 2 sets of coordinates: {round(
+    print(f"Distance between the 2 sets of coordinates: {
         math.sqrt((vec2[0] - vec1[0])**2 +
                   (vec2[1] - vec1[1])**2 +
-                  (vec2[2] - vec1[2])**2),
-        4)}")
+                  (vec2[2] - vec1[2])**2):.4f}")
