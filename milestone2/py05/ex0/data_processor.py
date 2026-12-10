@@ -2,8 +2,8 @@ import abc
 import typing
 
 
-class DataProcessor(ABC):
-    @abstractmethod
+class DataProcessor(abc.ABC):
+    @abc.abstractmethod
     def validate(self, data: typing.Any) -> bool:
         pass
 
@@ -19,7 +19,8 @@ class NumericProcessor(DataProcessor):
     def validate(self, data: typing.Any) -> bool:
         pass
 
-    def ingest(self, data: int | float | list[int] | list[float]) -> None:
+    def ingest(self, data: int | float | list[int] | list[float] |
+               list[float, int]) -> None:
         pass
 
 
