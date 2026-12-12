@@ -28,7 +28,7 @@ class NumericProcessor(DataProcessor):
 
     def is_lstvalid(self, lst: Any):
         return isinstance(lst, list) and\
-        all(self.is_objvalid(element) for element in lst)
+            all(self.is_objvalid(element) for element in lst)
 
     def validate(self, data: Any) -> bool:
         if (self.is_objvalid(data) or self.is_lstvalid(data)):
@@ -38,7 +38,9 @@ class NumericProcessor(DataProcessor):
 
     def ingest(self, data: int | float | list[int] | list[float]
                | list[float | int]) -> None:
-        if (data not in self.validated):
+        if (data not in self.validated
+                and not (self.is_objvalid(data) or self.is_lstvalid(data))):
+            self.validated.append(data)
             raise Exception("Improper numeric data")
             return
         if (isinstance(data, list)):
@@ -56,7 +58,7 @@ class TextProcessor(DataProcessor):
 
     def is_lstvalid(self, lst: Any):
         return isinstance(lst, list)\
-        and all(self.is_objvalid(element) for element in lst)
+            and all(self.is_objvalid(element) for element in lst)
 
     def validate(self, data: Any) -> bool:
         if (self.is_objvalid(data) or self.is_lstvalid(data)):
@@ -65,8 +67,8 @@ class TextProcessor(DataProcessor):
         return False
 
     def ingest(self, data: str | list[str]) -> None:
-        # TODO: Accept valid input even if not validated
-        if (data not in self.validated):
+        if (data not in self.validated
+                and not (self.is_objvalid(data) or self.is_lstvalid(data))):
             raise Exception("Improper text data")
             return
         if (isinstance(data, list)):
@@ -100,7 +102,8 @@ class LogProcessor(DataProcessor):
         return False
 
     def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
-        if (data not in self.validated):
+        if (data not in self.validated
+                and not (self.is_objvalid(data) or self.is_lstvalid(data))):
             raise Exception("Improper log data")
             return
         if (isinstance(data, list)):
@@ -147,8 +150,8 @@ if __name__ == "__main__":
     print("\nTesting Log Processor...")
     logProc: LogProcessor = LogProcessor()
     print(f"Trying to validate input 'Hello': {logProc.validate("Hello")}")
-    print("Trying to validate input a bad dict: ", end ="")
-    print(f"{logProc.validate({"laga":"This is an emergency."})}")
+    print("Trying to validate input a bad dict: ", end="")
+    print(f"{logProc.validate({"laga": "This is an emergency."})}")
     logData: list[dict[str, str]] = [
         {'log_level': 'NOTICE', 'log_message': 'Connection to server'},
         {'log_level': 'ERROR ', 'log_message': 'Unauthorized access!!'}
