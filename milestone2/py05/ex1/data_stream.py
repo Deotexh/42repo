@@ -5,7 +5,7 @@ from typing import Any
 
 
 class DataProcessor(ABC):
-    def __init__(self):
+    def __init__(self) -> None:
         self.validated: list[Any] = list()
         self.ingested: list[tuple[int, str]] = list()
         self.counter: int = 0
@@ -23,10 +23,10 @@ class DataProcessor(ABC):
 
 
 class NumericProcessor(DataProcessor):
-    def is_objvalid(self, element: Any):
+    def is_objvalid(self, element: Any) -> bool:
         return isinstance(element, (int, float))
 
-    def is_lstvalid(self, lst: Any):
+    def is_lstvalid(self, lst: Any) -> bool:
         return isinstance(lst, list) and\
             all(self.is_objvalid(element) for element in lst)
 
@@ -53,10 +53,10 @@ class NumericProcessor(DataProcessor):
 
 
 class TextProcessor(DataProcessor):
-    def is_objvalid(self, element: Any):
+    def is_objvalid(self, element: Any) -> bool:
         return isinstance(element, str)
 
-    def is_lstvalid(self, lst: Any):
+    def is_lstvalid(self, lst: Any) -> bool:
         return isinstance(lst, list)\
             and all(self.is_objvalid(element) for element in lst)
 
@@ -81,7 +81,7 @@ class TextProcessor(DataProcessor):
 
 
 class LogProcessor(DataProcessor):
-    def is_objvalid(self, dct: Any):
+    def is_objvalid(self, dct: Any) -> bool:
         return isinstance(dct, dict)\
             and len(dct.items()) == 2\
             and isinstance(list(dct.keys())[0], str)\
@@ -91,7 +91,7 @@ class LogProcessor(DataProcessor):
             and "log_level" in dct\
             and "log_message" in dct
 
-    def is_lstvalid(self, lst: Any):
+    def is_lstvalid(self, lst: Any) -> bool:
         return isinstance(lst, list)\
             and all(self.is_objvalid(element) for element in lst)
 
@@ -108,81 +108,85 @@ class LogProcessor(DataProcessor):
             return
         if (isinstance(data, list)):
             for element in data:
-                self.ingested.append((self.counter, element))
+                values: list[str] = list(element.values())
+                self.ingested.append((self.counter,
+                                      str(f"{values[0]}: {values[1]}")))
                 self.counter += 1
             return
-        self.ingested.append((self.counter, data))
+        values = list(data.values())
+        self.ingested.append((self.counter,
+                              str(f"{values[0]}: {values[1]}")))
         self.counter += 1
 
 
 class DataStream():
-    def __init__(self):
+    def __init__(self) -> None:
         self.procs: list[DataProcessor] = list()
 
     def register_processing(self, proc: DataProcessor) -> None:
         self.procs.append(proc)
 
     def process_stream(self, stream: list[Any]) -> None:
+        found: bool = False
         for element in stream:
+            found = False
             for proc in self.procs:
-                if (proc.validate(stream)):
-                    proc.ingest(stream)
+                if (proc.validate(element)):
+                    found = True
+                    proc.ingest(element)
                     break
-            print(f"DataStream error - \
-            Can't process element in stream: {element}")
+            if (not found):
+                print("DataStream error - ", end="")
+                print(f"Can't process element in stream: {element}")
 
     def print_processors_stats(self) -> None:
+        if (len(self.procs) == 0):
+            print("No processor found, no data")
         for proc in self.procs:
-            print(f"{proc}: total {proc.counter} items processed,\
-            remaining {len(proc.ingested)} on processor")
+            print(f"{type(proc).__name__}: ", end="")
+            print(f"total {proc.counter} items processed, ", end="")
+            print(f"remaining {len(proc.ingested)} on processor")
 
 
 if __name__ == "__main__":
-    print("=== Code Nexus - Data Processor ===")
-    print("Testing Numeric Processor...")
-    numProc: NumericProcessor = NumericProcessor()
-    print(f"Trying to validate input '42': {numProc.validate(42)}")
-    print(f"Trying to validate input 'Hello': {numProc.validate('Hello')}")
-    print("Test invalid ingestion of string 'foo' without prior validation:")
-    try:
-        numProc.ingest('foo')
-    except Exception as e:
-        print(f"Got exception: {e}")
-    numData: list[int] = [1, 2, 3, 4, 5]
-    print(f"Processing data: {numData}")
-    numProc.validate(numData)
-    numProc.ingest(numData)
-    print("Extracting 3 values...")
-    for _ in range(0, 3):
-        out: Any = numProc.output()
-        print(f"Numeric value {out[0]}: {out[1]}")
+    print("=== Code Nexus - Data Stream ===")
+    print("Initialize Data Stream...")
+    datastrm: DataStream = DataStream()
+    print("\n== DataStream statistics ==")
+    datastrm.print_processors_stats()
 
-    print("\nTesting Text Processor...")
-    textProc: TextProcessor = TextProcessor()
-    print(f"Trying to validate input '42': {textProc.validate(42)}")
-    textData: list[str] = ['Hello', 'Nexus', 'World']
-    print(f"Processing data: {textData}")
-    for text in textData:
-        textProc.validate(text)
-        textProc.ingest(text)
-    print("Extracting 1 value...")
-    textOut: Any = textProc.output()
-    print(f"Text value {textOut[0]}: {textOut[1]}")
+    print("\nRegistering Numeric Processor")
+    num_proc: NumericProcessor = NumericProcessor()
 
-    print("\nTesting Log Processor...")
-    logProc: LogProcessor = LogProcessor()
-    print(f"Trying to validate input 'Hello': {logProc.validate("Hello")}")
-    print("Trying to validate input a bad dict: ", end="")
-    print(f"{logProc.validate({"laga": "This is an emergency."})}")
-    logData: list[dict[str, str]] = [
-        {'log_level': 'NOTICE', 'log_message': 'Connection to server'},
-        {'log_level': 'ERROR ', 'log_message': 'Unauthorized access!!'}
-    ]
-    print(f"Processing data: {logData}")
-    for log in logData:
-        logProc.validate(log)
-        logProc.ingest(log)
-    print("Extracting 2 values...")
-    for _ in range(0, 2):
-        out = logProc.output()
-        print(f"Log entry {out[0]}: {out[1]}")
+    datastrm.register_processing(num_proc)
+    stream: list[Any] = ['Hello world',
+                         [3.14, -1, 2.71],
+                         [{'log_level': 'WARNING',
+                           'log_message': 'Telnet access! Use ssh instead'},
+                          {'log_level': 'INFO',
+                           'log_message': 'User wil is connected'}],
+                         42,
+                         ['Hi', 'five']]
+    print(f"\nSend first batch of data on stream: {stream}")
+    datastrm.process_stream(stream)
+    print("== DataStream statistics ==")
+    datastrm.print_processors_stats()
+    print("\nRegistering other data processors")
+    text_proc: TextProcessor = TextProcessor()
+    datastrm.register_processing(text_proc)
+    log_proc: LogProcessor = LogProcessor()
+    datastrm.register_processing(log_proc)
+    print("Send the same batch again")
+    datastrm.process_stream(stream)
+    print("== DataStream statistics ==")
+    datastrm.print_processors_stats()
+    print("\nConsume some elements from the data processors: ", end="")
+    print("Numeric 3, Text 2, Log 1")
+    num_proc.output()
+    num_proc.output()
+    num_proc.output()
+    text_proc.output()
+    text_proc.output()
+    log_proc.output()
+    print("== DataStream statistics ==")
+    datastrm.print_processors_stats()

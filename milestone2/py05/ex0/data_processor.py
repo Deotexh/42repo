@@ -5,7 +5,7 @@ from typing import Any
 
 
 class DataProcessor(ABC):
-    def __init__(self):
+    def __init__(self) -> None:
         self.validated: list[Any] = list()
         self.ingested: list[tuple[int, str]] = list()
         self.counter: int = 0
@@ -23,10 +23,10 @@ class DataProcessor(ABC):
 
 
 class NumericProcessor(DataProcessor):
-    def is_objvalid(self, element: Any):
+    def is_objvalid(self, element: Any) -> bool:
         return isinstance(element, (int, float))
 
-    def is_lstvalid(self, lst: Any):
+    def is_lstvalid(self, lst: Any) -> bool:
         return isinstance(lst, list) and\
             all(self.is_objvalid(element) for element in lst)
 
@@ -53,10 +53,10 @@ class NumericProcessor(DataProcessor):
 
 
 class TextProcessor(DataProcessor):
-    def is_objvalid(self, element: Any):
+    def is_objvalid(self, element: Any) -> bool:
         return isinstance(element, str)
 
-    def is_lstvalid(self, lst: Any):
+    def is_lstvalid(self, lst: Any) -> bool:
         return isinstance(lst, list)\
             and all(self.is_objvalid(element) for element in lst)
 
@@ -81,7 +81,7 @@ class TextProcessor(DataProcessor):
 
 
 class LogProcessor(DataProcessor):
-    def is_objvalid(self, dct: Any):
+    def is_objvalid(self, dct: Any) -> bool:
         return isinstance(dct, dict)\
             and len(dct.items()) == 2\
             and isinstance(list(dct.keys())[0], str)\
@@ -91,7 +91,7 @@ class LogProcessor(DataProcessor):
             and "log_level" in dct\
             and "log_message" in dct
 
-    def is_lstvalid(self, lst: Any):
+    def is_lstvalid(self, lst: Any) -> bool:
         return isinstance(lst, list)\
             and all(self.is_objvalid(element) for element in lst)
 
@@ -108,59 +108,63 @@ class LogProcessor(DataProcessor):
             return
         if (isinstance(data, list)):
             for element in data:
-                self.ingested.append((self.counter, element))
+                values: list[str] = list(element.values())
+                self.ingested.append((self.counter,
+                                      str(f"{values[0]}: {values[1]}")))
                 self.counter += 1
             return
-        self.ingested.append((self.counter, data))
+        values = list(data.values())
+        self.ingested.append((self.counter,
+                              str(f"{values[0]}: {values[1]}")))
         self.counter += 1
 
 
 if __name__ == "__main__":
     print("=== Code Nexus - Data Processor ===")
     print("Testing Numeric Processor...")
-    numProc: NumericProcessor = NumericProcessor()
-    print(f"Trying to validate input '42': {numProc.validate(42)}")
-    print(f"Trying to validate input 'Hello': {numProc.validate('Hello')}")
+    num_proc: NumericProcessor = NumericProcessor()
+    print(f"Trying to validate input '42': {num_proc.validate(42)}")
+    print(f"Trying to validate input 'Hello': {num_proc.validate('Hello')}")
     print("Test invalid ingestion of string 'foo' without prior validation:")
     try:
-        numProc.ingest('foo')
+        num_proc.ingest('foo')
     except Exception as e:
         print(f"Got exception: {e}")
     numData: list[int] = [1, 2, 3, 4, 5]
     print(f"Processing data: {numData}")
-    numProc.validate(numData)
-    numProc.ingest(numData)
+    num_proc.validate(numData)
+    num_proc.ingest(numData)
     print("Extracting 3 values...")
     for _ in range(0, 3):
-        out: Any = numProc.output()
+        out: Any = num_proc.output()
         print(f"Numeric value {out[0]}: {out[1]}")
 
     print("\nTesting Text Processor...")
-    textProc: TextProcessor = TextProcessor()
-    print(f"Trying to validate input '42': {textProc.validate(42)}")
+    text_proc: TextProcessor = TextProcessor()
+    print(f"Trying to validate input '42': {text_proc.validate(42)}")
     textData: list[str] = ['Hello', 'Nexus', 'World']
     print(f"Processing data: {textData}")
     for text in textData:
-        textProc.validate(text)
-        textProc.ingest(text)
+        text_proc.validate(text)
+        text_proc.ingest(text)
     print("Extracting 1 value...")
-    textOut: Any = textProc.output()
+    textOut: Any = text_proc.output()
     print(f"Text value {textOut[0]}: {textOut[1]}")
 
     print("\nTesting Log Processor...")
-    logProc: LogProcessor = LogProcessor()
-    print(f"Trying to validate input 'Hello': {logProc.validate("Hello")}")
+    log_proc: LogProcessor = LogProcessor()
+    print(f"Trying to validate input 'Hello': {log_proc.validate("Hello")}")
     print("Trying to validate input a bad dict: ", end="")
-    print(f"{logProc.validate({"laga": "This is an emergency."})}")
+    print(f"{log_proc.validate({"laga": "This is an emergency."})}")
     logData: list[dict[str, str]] = [
         {'log_level': 'NOTICE', 'log_message': 'Connection to server'},
         {'log_level': 'ERROR ', 'log_message': 'Unauthorized access!!'}
     ]
     print(f"Processing data: {logData}")
     for log in logData:
-        logProc.validate(log)
-        logProc.ingest(log)
+        log_proc.validate(log)
+        log_proc.ingest(log)
     print("Extracting 2 values...")
     for _ in range(0, 2):
-        out = logProc.output()
+        out = log_proc.output()
         print(f"Log entry {out[0]}: {out[1]}")
