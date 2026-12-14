@@ -12,7 +12,7 @@ if __name__ == "__main__":
         try:
             file: typing.IO[str] = open(sys.argv[1])
             print("---\n")
-            print(file.read(-1))
+            print(file.read())
             print("---")
             file.close()
             print(f"File '{sys.argv[1]}' closed.")

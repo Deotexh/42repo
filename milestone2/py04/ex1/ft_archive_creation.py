@@ -16,6 +16,9 @@ def save_data(file_name: str, content: str) -> None:
 
 
 def main() -> None:
+    if (len(sys.argv) != 2):
+        print("Usage: ft_ancient_text.py <file>")
+        return
     print("=== Cyber Archives Recovery ===")
     print(f"Accessing file '{sys.argv[1]}'")
     content: str = ""
@@ -54,7 +57,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    if (len(sys.argv) != 2):
-        print("Usage: ft_ancient_text.py <file>")
-    else:
-        main()
+    main()
