@@ -23,14 +23,20 @@ def main():
         print("\nMissing dependencies - quitting program...")
         return
 
-    pandas = import_module("pandas")
+    pd = import_module("pandas")
     np = import_module("numpy")
     requests = import_module("requests")
     plt = import_module("matplotlib")
 
-    requests.get("https://aisenseapi.com/services/v1/random_number/1/100")
-    # NOTE: Perhaps content is in the headers?
-    print(d0)
+    response = requests.get("https://aisenseapi.com/services/v1/random_number/11/99")
+    if (response.ok):
+        d0: int = response.json().get("random_number") // 10
+        d1: int = response.json().get("random_number") % 10
+    else:
+        d0 = 3
+        d1 = 3
+    matrix: pd.DataFrame = pd.DataFrame(np.random.rand(d0, d1))
+    matrix.where(matrix % 2 == 0, other=42, inplace=True)
     print("\nAnalyzing Matrix data...")
     print("Processing 1000 data points...")
     print("Generating visualization...")
