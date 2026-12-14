@@ -1,4 +1,4 @@
-from ex0.abstracts import CreatureFactory, Creature
+from ex0 import CreatureFactory, Creature
 
 
 class HealingCreatureFactory(CreatureFactory):

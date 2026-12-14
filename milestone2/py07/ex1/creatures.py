@@ -2,7 +2,7 @@ from ex0.abstracts import Creature
 from .capabilities import HealCapability, TransformCapability
 
 
-class Sproutling(Creature):
+class Sproutling(Creature, HealCapability):
     def __init__(self) -> None:
         super().__init__("Sproutling", "Grass")
 
@@ -11,7 +11,6 @@ class Sproutling(Creature):
 
     def heal(self) -> str:
         return f"{self.name} heals itself for a small amount"
-
 
 
 class Bloomelle(Creature, HealCapability):

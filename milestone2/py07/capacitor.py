@@ -1,5 +1,8 @@
-from ex0 import Creature, CreatureFactory
-from ex1 import HealingCreatureFactory, TransformCreatureFactory
+from ex0 import Creature
+from ex1 import (HealingCreatureFactory, TransformCreatureFactory,
+                 HealCapability, TransformCapability)
+from typing import cast
+
 
 def main() -> None:
     healing_fact: HealingCreatureFactory = HealingCreatureFactory()
@@ -10,13 +13,13 @@ def main() -> None:
     print(" base:")
     print(heal_base.describe())
     print(heal_base.attack())
-    print(heal_base.heal())
+    print(cast(HealCapability, heal_base).heal())
     print(" evolved:")
     print(heal_evolved.describe())
     print(heal_evolved.attack())
-    print(heal_evolved.heal())
+    print(cast(HealCapability, heal_evolved).heal())
 
-    transforming_fact: TransformingCreatureFactory = TransformCreatureFactory()
+    transforming_fact: TransformCreatureFactory = TransformCreatureFactory()
     print("\nTesting Creature with transforming capability")
     transform_base: Creature = transforming_fact.create_base()
     transform_evolved: Creature = transforming_fact.create_evolved()
@@ -24,15 +27,15 @@ def main() -> None:
     print(" base:")
     print(transform_base.describe())
     print(transform_base.attack())
-    print(transform_base.transform())
+    print(cast(TransformCapability, transform_base).transform())
     print(transform_base.attack())
-    print(transform_base.revert())
+    print(cast(TransformCapability, transform_base).revert())
     print(" evolved:")
     print(transform_evolved.describe())
     print(transform_evolved.attack())
-    print(transform_evolved.transform())
+    print(cast(TransformCapability, transform_evolved).transform())
     print(transform_evolved.attack())
-    print(transform_evolved.revert())
+    print(cast(TransformCapability, transform_evolved).revert())
 
 
 if __name__ == "__main__":

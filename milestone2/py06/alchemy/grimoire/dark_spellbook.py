@@ -5,7 +5,7 @@ def dark_spell_allowed_ingredients() -> list[str]:
     return ["bats", "frogs", "arsenic", "eyeball"]
 
 
-def dark_spell_record(spell_name: str, ingredients: str):
+def dark_spell_record(spell_name: str, ingredients: str) -> str:
     validation_res: str = validate_ingredients(ingredients)
     if ("INVALID" in validation_res):
         return (f"Spell rejected: {spell_name} ({validation_res})")

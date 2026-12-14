@@ -13,6 +13,7 @@ class Creature(ABC):
     def describe(self) -> str:
         return f"{self.name} is a {self.type} type Creature"
 
+
 class CreatureFactory(ABC):
     @abstractmethod
     def create_base(self) -> Creature:
@@ -21,5 +22,3 @@ class CreatureFactory(ABC):
     @abstractmethod
     def create_evolved(self) -> Creature:
         ...
-
-
