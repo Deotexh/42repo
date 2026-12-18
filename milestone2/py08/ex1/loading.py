@@ -1,4 +1,5 @@
 from importlib import import_module
+import sys
 
 
 def check_pkgs(pkgs: list[str]) -> bool:
@@ -14,7 +15,10 @@ def check_pkgs(pkgs: list[str]) -> bool:
             valid = False
     return valid
 
-def main():
+
+def main() -> None:
+    if (sys.prefix.find("poetry") != -1):
+        print("[POETRY ENVIRONMENT DETECTED]")
     print("LOADING STATUS: Loading programs...")
 
     print("\nChecking dependencies:")
@@ -28,7 +32,8 @@ def main():
     requests = import_module("requests")
     plt = import_module("matplotlib.pyplot")
 
-    response = requests.get("https://aisenseapi.com/services/v1/random_number/11/99")
+    response = requests.get(
+            "https://aisenseapi.com/services/v1/random_number/22/99")
     if (response.ok):
         d0: int = response.json().get("random_number") // 10
         d1: int = response.json().get("random_number") % 10
@@ -37,7 +42,7 @@ def main():
         d1 = 3
     matrix = np.random.rand(d0, d1)
     print("\nAnalyzing Matrix data...")
-    df: pd.DataFrame = pd.DataFrame(matrix)
+    df = pd.DataFrame(matrix)
     print("Processing 1000 data points...")
     df = df.apply(lambda x: x * 100, axis=1)
     matrix = df.to_numpy()
