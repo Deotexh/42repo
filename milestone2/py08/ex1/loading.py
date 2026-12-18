@@ -26,7 +26,7 @@ def main():
     pd = import_module("pandas")
     np = import_module("numpy")
     requests = import_module("requests")
-    plt = import_module("matplotlib")
+    plt = import_module("matplotlib.pyplot")
 
     response = requests.get("https://aisenseapi.com/services/v1/random_number/11/99")
     if (response.ok):
@@ -35,14 +35,19 @@ def main():
     else:
         d0 = 3
         d1 = 3
-    matrix: pd.DataFrame = pd.DataFrame(np.random.rand(d0, d1))
-    matrix.where(matrix % 2 == 0, other=42, inplace=True)
+    matrix = np.random.rand(d0, d1)
     print("\nAnalyzing Matrix data...")
+    df: pd.DataFrame = pd.DataFrame(matrix)
     print("Processing 1000 data points...")
+    df = df.apply(lambda x: x * 100, axis=1)
+    matrix = df.to_numpy()
     print("Generating visualization...")
-
+    fig, ax = plt.subplots()
+    ax.plot(np.asarray(matrix))
+    fig.savefig("matrix_analysis.png")
     print("\nAnalysis complete!")
     print("Results saved to: matrix_analysis.png")
+    plt.show()
 
 
 if __name__ == "__main__":
