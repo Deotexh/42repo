@@ -86,7 +86,6 @@ def send_zion(network: str, content: str) -> None:
     return
 
 
-# TODO: Understand env
 def main() -> None:
     print("ORACLE STATUS: Reading the Matrix...")
     load_dotenv()
