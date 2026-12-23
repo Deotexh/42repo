@@ -5,10 +5,10 @@ from datetime import datetime
 
 
 class ContactType(Enum):
-    radio = 1
-    visual = 2
-    physical = 3
-    telepathic = 4
+    RADIO = "radio"
+    VISUAL = "visual"
+    PHYSICAL = "physical"
+    TELEPATHIC = "telepathic"
 
 
 class AlienContact(BaseModel):
@@ -31,7 +31,7 @@ class AlienContact(BaseModel):
 
     @model_validator(mode="after")
     def check_phys_report(self) -> Self:
-        if (self.contact_type is ContactType.physical
+        if (self.contact_type is ContactType.PHYSICAL
                 and not self.is_verified):
             raise ValueError(f"{self.contact_id}: "
                              + "Is a physical contact report "
@@ -40,7 +40,7 @@ class AlienContact(BaseModel):
 
     @model_validator(mode="after")
     def check_tele_report(self) -> Self:
-        if (self.contact_type is ContactType.telepathic
+        if (self.contact_type is ContactType.TELEPATHIC
                 and self.witness_count < 3):
             raise ValueError(f"{self.contact_id}: "
                              + "Is a telepathic contact report "
@@ -62,7 +62,7 @@ def main() -> None:
     print("======================================")
     valid: AlienContact =\
         AlienContact(contact_id="AC_2024_001",
-                     contact_type=ContactType.radio,
+                     contact_type=ContactType.RADIO,
                      location="Area 51, Nevada",
                      signal_strength=8.5,
                      duration_minutes=45,
@@ -82,7 +82,7 @@ def main() -> None:
     try:
         invalid: AlienContact =\
             AlienContact(contact_id="AC_2024_002",
-                         contact_type=ContactType.telepathic,
+                         contact_type=ContactType.TELEPATHIC,
                          location="My bedroom, MyHouse.wad",
                          signal_strength=3,
                          duration_minutes=45,

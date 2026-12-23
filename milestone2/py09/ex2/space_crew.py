@@ -5,11 +5,11 @@ from datetime import datetime
 
 
 class Rank(Enum):
-    cadet = 1
-    officer = 2
-    lieutenant = 3
-    captain = 4
-    commander = 5
+    CADET = "cadet"
+    OFFICER = "officer"
+    LIEUTENANT = "lieutenant"
+    CAPTAIN = "captain"
+    COMMANDER = "commander"
 
 
 class CrewMember(BaseModel):
@@ -41,7 +41,7 @@ class SpaceMission(BaseModel):
     @model_validator(mode="after")
     def check_team_composition(self) -> Self:
         for person in self.crew:
-            if (person.rank == Rank.commander or person.rank == Rank.captain):
+            if (person.rank == Rank.COMMANDER or person.rank == Rank.CAPTAIN):
                 return self
         raise ValueError("Crew needs at least 1 Commander/Captain")
 
@@ -77,21 +77,21 @@ def main() -> None:
                      budget_millions=2500.0,
                      crew=[CrewMember(member_id="000",
                                       name="Sarah Connor",
-                                      rank=Rank.commander,
+                                      rank=Rank.COMMANDER,
                                       age=34,
                                       specialization="Mission Command",
                                       years_experience=7,
                                       is_active=True),
                            CrewMember(member_id="001",
                                       name="John Smith",
-                                      rank=Rank.lieutenant,
+                                      rank=Rank.LIEUTENANT,
                                       age=49,
                                       specialization="Navigation",
                                       years_experience=6,
                                       is_active=True),
                            CrewMember(member_id="002",
                                       name="Alice Johnson",
-                                      rank=Rank.officer,
+                                      rank=Rank.OFFICER,
                                       age=23,
                                       specialization="Engineering",
                                       years_experience=2,
@@ -120,14 +120,14 @@ def main() -> None:
                          budget_millions=2500.0,
                          crew=[CrewMember(member_id="000",
                                           name="Harris (Le pain)",
-                                          rank=Rank.commander,
+                                          rank=Rank.COMMANDER,
                                           age=28,
                                           specialization="Mission Command",
                                           years_experience=7,
                                           is_active=True),
                                CrewMember(member_id="001",
                                           name="EnfantEnBasAge",
-                                          rank=Rank.lieutenant,
+                                          rank=Rank.LIEUTENANT,
                                           age=2,
                                           specialization="Navigation",
                                           years_experience=6,
