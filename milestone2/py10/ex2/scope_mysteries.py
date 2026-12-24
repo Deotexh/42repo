@@ -26,14 +26,12 @@ def enchantment_factory(enchantment_type: str) -> Callable:
 
 
 def memory_vault() -> dict[str, Callable]:
-    vault = dict()
+    vault: dict = dict()
 
     def store(key, value) -> None:
-        nonlocal vault
         vault.update({key: value})
 
     def recall(key):
-        nonlocal vault
         if (key in vault):
             return vault[key]
         return "Memory not found"
@@ -61,10 +59,14 @@ def main() -> None:
 
     print("\nTesting memory vault...")
     vault = memory_vault()
+    print("Creating first vault...")
     print("Store 'secret' = 42")
     vault["store"]("secret", 42)
     print("Recall 'secret':", vault["recall"]("secret"))
     print("Recall 'unknown':", vault["recall"]("unknown"))
+    print("Creating second vault...")
+    vault2 = memory_vault()
+    print("Recall 'secret':", vault2["recall"]("secret"))
 
 
 if __name__ == "__main__":

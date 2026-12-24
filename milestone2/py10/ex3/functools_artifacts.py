@@ -1,7 +1,7 @@
 from typing import Any
 from collections.abc import Callable
-from functools import reduce, partial, lru_cache, single_dispatch
-from operator import add, multiply
+from functools import reduce, partial, lru_cache, singledispatch
+from operator import add, mul
 
 
 def spell_reducer(spells: list[int], operation: str) -> int:
@@ -14,7 +14,7 @@ def spell_reducer(spells: list[int], operation: str) -> int:
         case "add":
             res = reduce(add, spells)
         case "multiply":
-            res = reduce(multiply, spells)
+            res = reduce(mul, spells)
         case "max":
             res = reduce(max, spells)
         case "min":
@@ -39,7 +39,7 @@ def memoized_fibonacci(n: int) -> int:
 
 
 def spell_dispatcher() -> Callable[[Any], str]:
-    @single_dispatch
+    @singledispatch
     def spell_manager(spell: Any) -> str:
         return "Unkown spell type"
 
@@ -59,28 +59,34 @@ def spell_dispatcher() -> Callable[[Any], str]:
 
 
 def main() -> None:
+    spells = [42, 41, 59, 2]
     print("Testing spell reducer...")
-    print("Sum:")
-    print("Product:")
-    print("Max:")
+    print(f"Sum: {spell_reducer(spells, "add")}")
+    print(f"Product: {spell_reducer(spells, "multiply")}")
+    print(f"Max: {spell_reducer(spells, "max")}")
+    print(f"Min: {spell_reducer(spells, "min")}")
+    print("Invalid:")
+    print(spell_reducer(spells, "kaka"))
 
     print("\nTesting partial enchanter...")
-    print("Fib(0): 0")
-    print("Fib(1): 1")
-    print("Fib(10): 55")
-    print("Fib(15): 610")
+    enchanter: Callable = lambda p, e, t: f"{e} {t} ({p} power)"
+    partial_enchants = partial_enchanter(enchanter)
+    print(f"Partial enchant 1: {partial_enchants["enchant1"]("Orb")}")
+    print(f"Partial enchant 2: {partial_enchants["enchant2"]("Orb")}")
+    print(f"Partial enchant 3: {partial_enchants["enchant3"]("Orb")}")
 
     print("\nTesting memoized fibonacci...")
-    print("Fib(0): 0")
-    print("Fib(1): 1")
-    print("Fib(10): 55")
-    print("Fib(15): 610")
+    print(f"Fib(0): {memoized_fibonacci(0)}")
+    print(f"Fib(1): {memoized_fibonacci(1)}")
+    print(f"Fib(10): {memoized_fibonacci(10)}")
+    print(f"Fib(15): {memoized_fibonacci(15)}")
 
     print("\nTesting spell dispatcher...")
-    print("Damage spell: 42 damage")
-    print("Enchantment: fireball")
-    print("Multi-cast: 3 spells")
-    print("Unknown spell type")
+    spell_manager = spell_dispatcher()
+    print(f"Damage spell: {spell_manager(42)}")
+    print(f"Enchantment: {spell_manager("fireball")}")
+    print(f"Multi-cast: {spell_manager([1, 2, 8])}")
+    print(f"Unknown spell type: {spell_manager({})}")
 
 
 if __name__ == "__main__":
